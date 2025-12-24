@@ -1,0 +1,37 @@
+import random
+
+
+#!/usr/bin/env python3
+# Simple "Guess the Number" game
+
+
+def play():
+    print("Guess the Number! I'll pick a number between 1 and 100.")
+    number = random.randint(1, 100)
+    attempts = 0
+    while True:
+        try:
+            guess = int(input("Your guess: ").strip())
+        except ValueError:
+            print("Please enter an integer.")
+            continue
+        attempts += 1
+        if guess < number:
+            print("Too low.")
+        elif guess > number:
+            print("Too high.")
+        else:
+            print(f"Correct! You guessed {number} in {attempts} attempts.")
+            break
+
+def main():
+    while True:
+        play()
+        again = input("Play again? (y/N): ").strip().lower()
+        if again != 'y':
+            print("bye")
+            break
+
+if __name__ == "__main__":
+    main()
+    
